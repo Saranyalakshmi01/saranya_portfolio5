@@ -1,0 +1,115 @@
+.education-section {
+  position: relative;
+  z-index: 10;
+}
+
+.timeline-container {
+  max-width: 800px;
+  margin: 0 auto 100px;
+  position: relative;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 30px;
+  position: relative;
+  border-left: 4px solid var(--accent-violet);
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -24px;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  background: var(--bg-navy);
+  border: 4px solid var(--accent-violet);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent-violet);
+}
+
+.timeline-icon {
+  width: 60px;
+  height: 60px;
+  background: rgba(178, 0, 255, 0.1);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--accent-violet);
+  flex-shrink: 0;
+}
+
+.timeline-content h3 {
+  font-family: var(--font-accent);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 5px;
+}
+
+.college-name {
+  font-size: 1.1rem;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+.duration {
+  font-family: var(--font-accent);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4px 12px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+}
+
+/* Certifications */
+.certifications-section {
+  margin-top: 60px;
+}
+
+.cert-placeholder {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.cert-icon {
+  color: var(--accent-blue);
+  opacity: 0.5;
+}
+
+.cert-placeholder p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+  .timeline-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    border-left: none;
+    border-top: 4px solid var(--accent-violet);
+    padding-top: 40px;
+  }
+  
+  .timeline-item::before {
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

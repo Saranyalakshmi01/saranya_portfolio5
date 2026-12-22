@@ -1,0 +1,134 @@
+.starfield-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  background: transparent;
+  overflow: hidden;
+}
+
+/* Hardcoding box-shadow values instead of using SCSS functions since we are in Vanilla CSS */
+.stars-small {
+  width: 1px;
+  height: 1px;
+  background: transparent;
+  /* Simple random shadows simulation */
+  box-shadow: 10vw 10vh #fff, 20vw 80vh #fff, 30vw 20vh #fff, 40vw 60vh #fff, 50vw 90vh #fff, 
+              60vw 10vh #fff, 70vw 50vh #fff, 80vw 30vh #fff, 90vw 70vh #fff, 15vw 40vh #fff,
+              25vw 70vh #fff, 35vw 90vh #fff, 45vw 20vh #fff, 55vw 50vh #fff, 65vw 80vh #fff,
+              75vw 10vh #fff, 85vw 60vh #fff, 95vw 30vh #fff, 5vw 50vh #fff, 12vw 85vh #fff,
+              22vw 15vh #fff, 32vw 45vh #fff, 42vw 75vh #fff, 52vw 5vh #fff, 62vw 35vh #fff,
+              72vw 65vh #fff, 82vw 95vh #fff, 92vw 25vh #fff, 8vw 90vh #fff, 18vw 30vh #fff;
+  animation: animStar 50s linear infinite;
+  opacity: 0.8;
+}
+
+.stars-small:after {
+  content: " ";
+  position: absolute;
+  top: 100vh;
+  width: 1px;
+  height: 1px;
+  background: transparent;
+  box-shadow: inherit;
+}
+
+.stars-medium {
+  width: 2px;
+  height: 2px;
+  background: transparent;
+  box-shadow: 15vw 15vh #00d2ff, 35vw 75vh #fff, 55vw 25vh #b200ff, 75vw 85vh #fff, 95vw 45vh #00ffcc,
+              10vw 60vh #fff, 30vw 10vh #00d2ff, 50vw 90vh #fff, 70vw 30vh #b200ff, 90vw 70vh #fff;
+  animation: animStar 100s linear infinite;
+  border-radius: 50%;
+  opacity: 0.9;
+}
+
+.stars-medium:after {
+  content: " ";
+  position: absolute;
+  top: 100vh;
+  width: 2px;
+  height: 2px;
+  background: transparent;
+  box-shadow: inherit;
+  border-radius: 50%;
+}
+
+.stars-large {
+  width: 3px;
+  height: 3px;
+  background: transparent;
+  box-shadow: 25vw 25vh #fff, 65vw 65vh #00d2ff, 85vw 15vh #b200ff, 15vw 85vh #00ffcc, 45vw 45vh #fff;
+  animation: animStar 150s linear infinite;
+  border-radius: 50%;
+}
+
+.stars-large:after {
+  content: " ";
+  position: absolute;
+  top: 100vh;
+  width: 3px;
+  height: 3px;
+  background: transparent;
+  box-shadow: inherit;
+  border-radius: 50%;
+}
+
+@keyframes animStar {
+  from {
+    transform: translateY(0px);
+  }
+  to {
+    transform: translateY(-100vh);
+  }
+}
+
+/* Shooting Stars */
+.shooting-stars {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1), 0 0 0 8px rgba(255, 255, 255, 0.1), 0 0 20px rgba(255, 255, 255, 1);
+  animation: shootingStar 15s linear infinite;
+  opacity: 0;
+}
+
+.shooting-stars::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 300px;
+  height: 1px;
+  background: linear-gradient(90deg, #fff, transparent);
+}
+
+@keyframes shootingStar {
+  0% {
+    transform: rotate(315deg) translateX(0);
+    opacity: 1;
+  }
+  5% {
+    opacity: 0;
+  }
+  100% {
+    transform: rotate(315deg) translateX(-1000px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stars-small, .stars-medium, .stars-large, .shooting-stars {
+    animation: none !important;
+  }
+  .shooting-stars {
+    display: none;
+  }
+}

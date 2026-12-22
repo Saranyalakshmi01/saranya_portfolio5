@@ -1,0 +1,221 @@
+.skills-section {
+  position: relative;
+  z-index: 10;
+  overflow: hidden;
+}
+
+/* Base setup */
+.mobile-only {
+  display: none;
+}
+
+/* Galaxy Container (Desktop) */
+.galaxy-container {
+  position: relative;
+  width: 600px;
+  height: 600px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.galaxy-core {
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, var(--accent-blue), var(--bg-navy));
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-accent);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  z-index: 10;
+  box-shadow: 0 0 50px rgba(0, 210, 255, 0.5), inset 0 0 20px rgba(0, 210, 255, 0.8);
+  animation: corePulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes corePulse {
+  0% { box-shadow: 0 0 30px rgba(0, 210, 255, 0.4); }
+  100% { box-shadow: 0 0 60px rgba(0, 210, 255, 0.8); }
+}
+
+.skill-orbit {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.orbit-1 { width: 250px; height: 250px; }
+.orbit-2 { width: 360px; height: 360px; }
+.orbit-3 { width: 470px; height: 470px; }
+.orbit-4 { width: 580px; height: 580px; }
+.orbit-5 { width: 690px; height: 690px; }
+
+.skill-node-container {
+  position: absolute;
+  /* Positioning nodes on the orbit */
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Distribute nodes around by rotating the orbits */
+.orbit-1 { transform: translate(-50%, -50%) rotate(0deg); }
+.orbit-2 { transform: translate(-50%, -50%) rotate(72deg); }
+.orbit-3 { transform: translate(-50%, -50%) rotate(144deg); }
+.orbit-4 { transform: translate(-50%, -50%) rotate(216deg); }
+.orbit-5 { transform: translate(-50%, -50%) rotate(288deg); }
+
+/* Counter-rotate the containers to keep them upright */
+.orbit-1 .skill-node-container { transform: translate(-50%, -50%) rotate(0deg); }
+.orbit-2 .skill-node-container { transform: translate(-50%, -50%) rotate(-72deg); }
+.orbit-3 .skill-node-container { transform: translate(-50%, -50%) rotate(-144deg); }
+.orbit-4 .skill-node-container { transform: translate(-50%, -50%) rotate(-216deg); }
+.orbit-5 .skill-node-container { transform: translate(-50%, -50%) rotate(-288deg); }
+
+.skill-node {
+  width: 60px;
+  height: 60px;
+  background: var(--bg-purple);
+  border: 2px solid var(--accent-cyan);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  font-family: var(--font-accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #fff;
+  box-shadow: 0 0 15px rgba(0, 255, 204, 0.4);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 15;
+}
+
+.skill-node:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(0, 255, 204, 0.8);
+  background: var(--accent-cyan);
+  color: var(--bg-navy);
+}
+
+.skill-tooltip {
+  position: absolute;
+  top: 70px;
+  width: max-content;
+  max-width: 200px;
+  padding: 15px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  transform: translateY(-10px);
+  z-index: 20;
+  text-align: center;
+}
+
+.skill-node:hover + .skill-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.skill-tooltip h4 {
+  color: var(--accent-cyan);
+  margin-bottom: 5px;
+  font-size: 1.15rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.skill-tooltip p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Mobile Grid View */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.skill-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  transition: transform 0.3s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-cyan);
+}
+
+.skill-card-icon {
+  width: 60px;
+  height: 60px;
+  background: rgba(0, 255, 204, 0.1);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--accent-cyan);
+  flex-shrink: 0;
+}
+
+.skill-card-content h4 {
+  font-size: 1.3rem;
+  color: #fff;
+  margin-bottom: 5px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.skill-card-content p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Responsiveness */
+@media (max-width: 992px) {
+  .galaxy-container {
+    transform: scale(0.8);
+  }
+}
+
+@media (max-width: 768px) {
+  .desktop-only {
+    display: none;
+  }
+  .mobile-only {
+    display: grid;
+  }
+}
+/* Interactive skill refinements */
+.skill-node { justify-content: center; }
+.skill-node:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.skill-node:focus-visible + .skill-tooltip { opacity: 1; visibility: visible; transform: translateY(0); }
+.skill-orbit { animation: skillOrbitGlow 5s ease-in-out infinite alternate; }
+@keyframes skillOrbitGlow { from { border-color: rgba(0,210,255,.12); } to { border-color: rgba(178,0,255,.38); } }
+.skill-card { animation: skillCardEnter .65s both; border-color: rgba(0,210,255,.32); }
+.skill-card:nth-child(2) { animation-delay: .08s; }
+.skill-card:nth-child(3) { animation-delay: .16s; }
+.skill-card:nth-child(4) { animation-delay: .24s; }
+@keyframes skillCardEnter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 768px) { .skills-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .skill-card { min-width: 0; gap: 12px; padding: 16px; } .skill-card-icon { width: 46px; height: 46px; } }
+@media (max-width: 480px) { .skills-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .skill-orbit,.skill-card { animation: none; } }
